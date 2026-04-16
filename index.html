@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" id="themeColor" content="#4CAF50">
+    <title>SmartNotes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Главный экран со списком заметок -->
+        <div id="mainScreen" class="screen active">
+            <div class="header">
+                <h1 id="appTitle">📝 Мои заметки</h1>
+                <button id="settingsBtn" class="icon-btn">⚙️</button>
+            </div>
+            
+            <div class="search-area">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск заметок...">
+            </div>
+            
+            <div class="controls-bar">
+                <div class="sort-area">
+                    <label>📅 Сортировать:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">🆕 Сначала новые</option>
+                        <option value="oldest">📆 Сначала старые</option>
+                        <option value="az">🔤 По названию (А-Я)</option>
+                        <option value="za">🔤 По названию (Я-А)</option>
+                    </select>
+                </div>
+                
+                <div id="multiSelectBar" class="multi-select-bar" style="display: none;">
+                    <span id="selectedCount">0</span> выбрано
+                    <button id="deleteSelectedBtn" class="delete-selected-btn">🗑️ Удалить выбранные</button>
+                    <button id="cancelSelectBtn" class="cancel-select-btn">Отмена</button>
+                </div>
+                
+                <button id="selectModeBtn" class="select-mode-btn">✓ Выбрать несколько</button>
+            </div>
+            
+            <div id="notesGrid" class="notes-grid"></div>
+            
+            <button id="createNoteBtn" class="fab">
+                <span class="fab-icon">+</span>
+                <span class="fab-text">Создать заметку</span>
+            </button>
+        </div>
+        
+        <!-- Экран редактирования заметки -->
+        <div id="editScreen" class="screen">
+            <div class="edit-header">
+                <button id="backBtn" class="icon-btn">←</button>
+                <button id="deleteNoteBtn" class="delete-note-btn">🗑️ Удалить</button>
+                <button id="saveNoteBtn" class="save-btn">💾 Сохранить</button>
+            </div>
+            
+            <input type="text" id="noteTitle" class="note-title-input" placeholder="Заголовок заметки">
+            
+            <div class="formatting-toolbar">
+                <button id="boldBtn" class="format-btn" title="Жирный"><b>B</b></button>
+                <button id="italicBtn" class="format-btn" title="Курсив"><i>I</i></button>
+                <button id="underlineBtn" class="format-btn" title="Подчеркнутый"><u>U</u></button>
+                <select id="colorPicker" class="color-select" title="Цвет текста">
+                    <option value="#000000">⚫ Черный</option>
+                    <option value="#FF0000">🔴 Красный</option>
+                    <option value="#00FF00">🟢 Зеленый</option>
+                    <option value="#0000FF">🔵 Синий</option>
+                    <option value="#FFA500">🟠 Оранжевый</option>
+                    <option value="#800080">🟣 Фиолетовый</option>
+                    <option value="#FF69B4">🌸 Розовый</option>
+                </select>
+                <select id="fontSize" class="font-size-select" title="Размер шрифта">
+                    <option value="12">12px</option>
+                    <option value="14">14px</option>
+                    <option value="16">16px</option>
+                    <option value="18">18px</option>
+                    <option value="20">20px</option>
+                    <option value="24">24px</option>
+                </select>
+            </div>
+            
+            <div id="noteContent" class="note-content-editable" contenteditable="true" placeholder="Напишите что-нибудь..."></div>
+            
+            <div class="char-counter">
+                <span id="charCount">0</span> символов
+            </div>
+        </div>
+        
+        <!-- Экран настроек -->
+        <div id="settingsScreen" class="screen">
+            <div class="edit-header">
+                <button id="closeSettingsBtn" class="icon-btn">←</button>
+                <h2>Настройки</h2>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🎨 Цветовая тема</h3>
+                <div class="theme-buttons">
+                    <button class="theme-btn" data-theme="purple"> Фиолетовый</button>
+                    <button class="theme-btn" data-theme="blue"> Синий</button>
+                    <button class="theme-btn" data-theme="green"> Зеленый</button>
+                    <button class="theme-btn" data-theme="orange"> Оранжевый</button>
+                    <button class="theme-btn" data-theme="dark"> Темная</button>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🔤 Шрифт</h3>
+                <select id="fontSelect" class="settings-select">
+                    <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">📝 Стандартный</option>
+                    <option value="'Roboto', sans-serif">🤖 Roboto</option>
+                    <option value="'Georgia', serif">📰 Georgia</option>
+                    <option value="'Courier New', monospace">💻 Monospace</option>
+                    <option value="'Arial', sans-serif">📊 Arial</option>
+                </select>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🌐 Язык</h3>
+                <select id="languageSelect" class="settings-select">
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="uz">🇺🇿 O'zbekcha</option>
+                </select>
+            </div>
+            
+            <div class="settings-section">
+                <h3>📊 Статистика</h3>
+                <p>📝 Всего заметок: <span id="totalNotesStat">0</span></p>
+                <p>✅ Выполнено за сегодня: <span id="todayNotesStat">0</span></p>
+                <button id="exportNotesBtn" class="settings-btn">📤 Экспорт заметок</button>
+                <button id="clearAllNotesBtn" class="settings-btn danger">⚠️ Удалить все заметки</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

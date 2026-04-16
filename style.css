@@ -1,0 +1,505 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.screen {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Хедер */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 8px;
+    transition: transform 0.2s;
+}
+
+.icon-btn:active {
+    transform: scale(0.9);
+}
+
+/* Поиск */
+.search-area {
+    margin-bottom: 15px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* Панель управления */
+.controls-bar {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sort-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f5f5;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.sort-area label {
+    font-size: 14px;
+    color: #666;
+}
+
+.sort-select {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+}
+
+.select-mode-btn {
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s;
+}
+
+.select-mode-btn:active {
+    transform: scale(0.95);
+}
+
+.multi-select-bar {
+    background: #ff9800;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.delete-selected-btn, .cancel-select-btn {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.delete-selected-btn {
+    background: #f44336;
+    color: white;
+}
+
+.cancel-select-btn {
+    background: #fff;
+    color: #333;
+}
+
+/* Сетка заметок */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin-bottom: 80px;
+}
+
+.note-card {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e0e0e0;
+    position: relative;
+}
+
+.note-card:active {
+    transform: scale(0.98);
+}
+
+.note-card.selected {
+    background: #e3f2fd;
+    border: 2px solid #2196F3;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.checkbox-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: none;
+}
+
+.select-mode .checkbox-overlay {
+    display: block;
+}
+
+.note-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-left: 0;
+}
+
+.select-mode .note-card h3 {
+    padding-left: 30px;
+}
+
+.note-card-preview {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.note-card-date {
+    font-size: 11px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete-card-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.delete-card-btn:hover {
+    background: rgba(244, 67, 54, 0.1);
+}
+
+/* FAB кнопка */
+.fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 30px;
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+.fab-icon {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.fab-text {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Экран редактирования */
+.edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+    gap: 10px;
+}
+
+.save-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.delete-note-btn {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.note-title-input {
+    width: 100%;
+    font-size: 24px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.note-title-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* Панель форматирования */
+.formatting-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 12px;
+}
+
+.format-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.format-btn:active {
+    background: #4CAF50;
+    color: white;
+    transform: scale(0.95);
+}
+
+.color-select, .font-size-select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}
+
+/* Область редактирования */
+.note-content-editable {
+    min-height: 400px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    background: white;
+    overflow-y: auto;
+}
+
+.note-content-editable:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.note-content-editable[placeholder]:empty:before {
+    content: attr(placeholder);
+    color: #999;
+}
+
+.char-counter {
+    text-align: right;
+    margin-top: 10px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* Настройки */
+.settings-section {
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 12px;
+}
+
+.settings-section h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.theme-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.theme-btn {
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.theme-btn:active {
+    transform: scale(0.95);
+}
+
+.settings-select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.settings-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.settings-btn.danger {
+    background: #f44336;
+}
+
+/* Темы */
+body.theme-purple .app-container { background: #f3e5f5; }
+body.theme-purple .fab { background: #9c27b0; }
+body.theme-purple .save-btn { background: #9c27b0; }
+
+body.theme-blue .app-container { background: #e3f2fd; }
+body.theme-blue .fab { background: #2196f3; }
+body.theme-blue .save-btn { background: #2196f3; }
+
+body.theme-green .app-container { background: #e8f5e9; }
+body.theme-green .fab { background: #4caf50; }
+body.theme-green .save-btn { background: #4caf50; }
+
+body.theme-orange .app-container { background: #fff3e0; }
+body.theme-orange .fab { background: #ff9800; }
+body.theme-orange .save-btn { background: #ff9800; }
+
+body.theme-dark .app-container { background: #333; color: #fff; }
+body.theme-dark .note-card { background: #444; color: #fff; }
+body.theme-dark .note-card h3 { color: #fff; }
+body.theme-dark .settings-section { background: #444; }
+body.theme-dark .sort-area { background: #555; color: #fff; }
+body.theme-dark .formatting-toolbar { background: #555; }
+
+/* Адаптив */
+@media (max-width: 600px) {
+    .screen {
+        padding: 15px;
+    }
+    
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .formatting-toolbar {
+        gap: 5px;
+    }
+    
+    .format-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    
+    .fab-text {
+        display: inline;
+    }
+    
+    .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .sort-area {
+        justify-content: space-between;
+    }
+}
